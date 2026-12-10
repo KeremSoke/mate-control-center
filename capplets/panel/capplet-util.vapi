@@ -1,5 +1,5 @@
 /*
- * pp-window.h: main window of the MATE panel properties tool
+ * capplet-util.vapi: binding for the shared capplet helpers
  *
  * Copyright (C) 2026 MATE Developers
  *
@@ -9,15 +9,8 @@
  * License, or (at your option) any later version.
  */
 
-#ifndef PP_WINDOW_H
-#define PP_WINDOW_H
-
-#include <gtk/gtk.h>
-
-G_BEGIN_DECLS
-
-GtkWidget *pp_window_new (GtkApplication *application);
-
-G_END_DECLS
-
-#endif
+[CCode (cheader_filename = "capplet-util.h")]
+namespace Capplet {
+	[CCode (cname = "capplet_init")]
+	public static void init (GLib.OptionContext? context, [CCode (array_length_pos = 1.9)] ref unowned string[] argv);
+}
